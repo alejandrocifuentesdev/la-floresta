@@ -1,24 +1,12 @@
 import { Link } from 'react-router-dom'
-import useCourseWorkshopImage from '../utils/useCourseWorkshopImage.js'
+import ListingImage from './ListingImage.jsx'
 
-export default function CourseWorkshopCard({ courseWorkshop, showDescription = false }) {
-  const { orientation, onLoad, onError } = useCourseWorkshopImage(courseWorkshop.imageUrl)
+export default function CourseWorkshopCard({ courseWorkshop, showDescription = false, imagePriority = false }) {
 
   return (
     <Link className="event-card-link" to={`/cursos-tallers/${courseWorkshop.id}`}>
       <article className="event-card">
-        {courseWorkshop.imageUrl ? (
-          <img
-            key={courseWorkshop.imageUrl}
-            className={`card-image course-workshop-image course-workshop-image-${orientation}`}
-            src={courseWorkshop.imageUrl}
-            alt={`Imatge de ${courseWorkshop.title}`}
-            onLoad={onLoad}
-            onError={onError}
-          />
-        ) : (
-          <div className="card-image course-workshop-image image-placeholder" role="img" aria-label="Imatge no disponible" />
-        )}
+        <ListingImage src={courseWorkshop.imageUrl} alt={`Imatge de ${courseWorkshop.title}`} priority={imagePriority} />
         <div className="event-content">
           <p className="card-meta">{courseWorkshop.date}</p>
           <h3>{courseWorkshop.title}</h3>

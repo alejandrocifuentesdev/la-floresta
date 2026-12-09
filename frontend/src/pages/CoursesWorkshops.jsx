@@ -1,3 +1,5 @@
+import PaginatedCards from '../components/PaginatedCards.jsx'
+import ListingSkeleton from '../components/ListingSkeleton.jsx'
 import Seo from '../components/Seo.jsx'
 import { useEffect, useState } from 'react'
 import { api } from '../api/apiClient.js'
@@ -20,7 +22,7 @@ export default function CoursesWorkshops() {
       .catch(() => setError(true))
   }, [])
 
-  let content = <p>Carregant...</p>
+  let content = <ListingSkeleton />
 
   if (error) {
     content = <p>No s'han pogut carregar els cursos i tallers.</p>
@@ -28,9 +30,7 @@ export default function CoursesWorkshops() {
     content = <p>Encara no hi ha cursos ni tallers disponibles.</p>
   } else if (coursesWorkshops) {
     content = (
-      <div className="card-grid events-grid">
-        {coursesWorkshops.map((courseWorkshop) => <CourseWorkshopCard courseWorkshop={courseWorkshop} key={courseWorkshop.id} />)}
-      </div>
+      <PaginatedCards items={coursesWorkshops} renderItem={(item, index) => <CourseWorkshopCard courseWorkshop={item} key={item.id} imagePriority={index < 3} />} />
     )
   }
 

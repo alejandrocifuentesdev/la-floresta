@@ -1,3 +1,5 @@
+import PaginatedCards from '../components/PaginatedCards.jsx'
+import ListingSkeleton from '../components/ListingSkeleton.jsx'
 import Seo from '../components/Seo.jsx'
 import { useEffect, useState } from 'react'
 import { api } from '../api/apiClient.js'
@@ -26,7 +28,7 @@ export default function Agenda() {
       .catch(() => setError(true))
   }, [])
 
-  let content = <p>Carregant...</p>
+  let content = <ListingSkeleton />
 
   if (error) {
     content = <p>No s'han pogut carregar les activitats.</p>
@@ -34,9 +36,7 @@ export default function Agenda() {
     content = <p>Encara no hi ha activitats programades.</p>
   } else if (events) {
     content = (
-      <div className="card-grid events-grid">
-        {events.map((event) => <EventCard event={event} key={event.id} />)}
-      </div>
+      <PaginatedCards items={events} renderItem={(item, index) => <EventCard event={item} key={item.id} imagePriority={index < 3} />} />
     )
   }
 
