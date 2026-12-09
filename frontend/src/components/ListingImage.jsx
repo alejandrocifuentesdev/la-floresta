@@ -3,9 +3,10 @@ import { useState } from 'react'
 function ImageFrame({ src, alt, priority }) {
   const [loaded, setLoaded] = useState(false)
   const [failed, setFailed] = useState(false)
+  const [portrait, setPortrait] = useState(false)
 
   return (
-    <div className={`listing-image-frame${loaded ? ' is-loaded' : ''}`}>
+    <div className={`listing-image-frame${loaded ? ' is-loaded' : ''}${portrait ? ' is-portrait' : ''}`}>
       {src && !failed ? (
         <img
           className="listing-image"
@@ -13,7 +14,10 @@ function ImageFrame({ src, alt, priority }) {
           alt={alt}
           loading={priority ? 'eager' : 'lazy'}
           decoding="async"
-          onLoad={() => setLoaded(true)}
+          onLoad={({ currentTarget }) => {
+            setPortrait(currentTarget.naturalHeight > currentTarget.naturalWidth)
+            setLoaded(true)
+          }}
           onError={() => setFailed(true)}
         />
       ) : (
